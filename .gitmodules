@@ -1,6 +1,7 @@
 [submodule "frontend"]
 	path = frontend
 	url = git@github.com:gdsc-osaka/uhami-front.git
+	branch = develop
 [submodule "backend"]
 	path = backend
 	url = git@github.com:gdsc-osaka/kosen-uhami.git
