@@ -1,0 +1,38 @@
+# フロントエンド + バックエンド統合開発環境
+# 使い方: docker compose -f compose.dev.yaml up -d
+
+services:
+  # フロントエンド（React + Vite）
+  app:
+    build: ./frontend
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    ports:
+      - "3000:3000"
+    command: ["npm", "run", "dev"]
+    depends_on:
+      - backend
+
+  # バックエンド（Django REST Framework）
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Docker/Dockerfile
+      args:
+        USERNAME: developer
+        UID: 1000
+        GROUPNAME: developer
+        GID: 1000
+    volumes:
+      - ./backend:/work
+    ports:
+      - "8000:8000"
+    command: >
+      bash -c "cd /work/api &&
+        python manage.py migrate --noinput &&
+        python manage.py runserver 0.0.0.0:8000"
+    env_file:
+      - ./backend/api/.env
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
