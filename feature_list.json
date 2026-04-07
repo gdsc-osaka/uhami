@@ -1,0 +1,253 @@
+{
+  "meta": {
+    "version": "1.0",
+    "created": "2026-04-07",
+    "scope": "M1 completion + M2 admin API",
+    "base_branches": {
+      "backend": "main",
+      "frontend": "develop"
+    },
+    "naming": {
+      "feature": "feature/{name}",
+      "fix": "fix/{name}"
+    },
+    "notes": "M1のPR進行中タスク(#96,#141,#148,#149,#151,#152,#153)は外部管理。ここには含めない。"
+  },
+  "features": [
+    {
+      "id": "q-coverage-setup",
+      "milestone": "quality",
+      "description": "pytest-cov / vitest coverage 設定導入と初期閾値設定",
+      "depends_on": [],
+      "repos": ["backend", "frontend"],
+      "branch": "feature/coverage-setup",
+      "steps": [
+        "backend: pytest-cov を requirements.txt に追加",
+        "backend: pytest.ini に --cov=api --cov-report=term-missing 追加",
+        "backend: 現状カバレッジを計測し閾値を設定（--cov-fail-under）",
+        "frontend: @vitest/coverage-v8 を devDependencies に追加",
+        "frontend: vitest.config.ts に coverage 設定追加",
+        "frontend: 現状カバレッジを計測し閾値を設定"
+      ],
+      "status": "not_started",
+      "tested": false,
+      "passes": false
+    },
+    {
+      "id": "q-ci-tests",
+      "milestone": "quality",
+      "description": "フロントエンドCIテスト有効化 + カバレッジレポート",
+      "depends_on": ["q-coverage-setup"],
+      "repos": ["frontend"],
+      "branch": "feature/ci-test-enable",
+      "steps": [
+        "frontend: ci.yml のテストジョブのコメント解除（93-94行目）",
+        "frontend: カバレッジレポート生成ステップ追加",
+        "CI が正常に通ることを確認"
+      ],
+      "status": "not_started",
+      "tested": false,
+      "passes": false
+    },
+    {
+      "id": "q-test-supplement",
+      "milestone": "quality",
+      "description": "既存機能のテスト補完（カバレッジ不足箇所）",
+      "depends_on": ["q-coverage-setup"],
+      "repos": ["backend", "frontend"],
+      "branch": "feature/test-supplement",
+      "steps": [
+        "カバレッジレポートからテスト不足箇所を特定",
+        "backend: 不足箇所の pytest 追加",
+        "frontend: 不足箇所の vitest 追加",
+        "カバレッジ閾値を引き上げ"
+      ],
+      "status": "not_started",
+      "tested": false,
+      "passes": false
+    },
+    {
+      "id": "m1-answer-search",
+      "milestone": "M1",
+      "description": "解答検索API実装 + フロントエンド接続",
+      "depends_on": ["q-coverage-setup"],
+      "repos": ["backend", "frontend"],
+      "branch": "feature/answer-search",
+      "steps": [
+        "backend: docs/api-specifications/ の解答検索仕様を確認",
+        "backend: GET /v1/answers/ の検索パラメータ実装（キーワード、科目、学校フィルタ）",
+        "backend: pytest テスト追加（正常系、フィルタ、パジネーション、空結果）",
+        "frontend: SearchResultsPage の API 接続確認・修正",
+        "frontend: vitest テスト追加"
+      ],
+      "status": "not_started",
+      "tested": false,
+      "passes": false
+    },
+    {
+      "id": "m1-liked-answers",
+      "milestone": "M1",
+      "description": "いいねした解答リスト取得API実装 + フロントエンド接続",
+      "depends_on": ["q-coverage-setup"],
+      "repos": ["backend", "frontend"],
+      "branch": "feature/liked-answers-list",
+      "steps": [
+        "backend: docs/api-specifications/ の仕様を確認",
+        "backend: GET /v1/answers/liked/ エンドポイント実装",
+        "backend: pytest テスト追加（正常系、未認証、空リスト）",
+        "frontend: LikelistPage の API 接続確認・修正",
+        "frontend: vitest テスト追加"
+      ],
+      "status": "not_started",
+      "tested": false,
+      "passes": false
+    },
+    {
+      "id": "m2-phase1-admin-base",
+      "milestone": "M2",
+      "description": "管理者API基盤 + ユーザー管理 + チューター申請管理（5エンドポイント）",
+      "depends_on": ["q-coverage-setup"],
+      "repos": ["backend", "frontend"],
+      "branch": "feature/admin-phase1",
+      "steps": [
+        "backend: docs/admin-api-development-plan.md の Phase 1 仕様を確認",
+        "backend: IsAdminUser パーミッションクラス作成",
+        "backend: TutorApplication に status フィールド追加 + マイグレーション",
+        "backend: GET /v1/admin/users/ ユーザー一覧（検索・フィルタ）",
+        "backend: GET /v1/admin/users/{username}/ ユーザー詳細",
+        "backend: PATCH /v1/admin/users/{username}/ アカウント停止/復元",
+        "backend: GET /v1/admin/tutor-applications/ 申請一覧",
+        "backend: PATCH /v1/admin/tutor-applications/{id}/ 承認/却下",
+        "backend: pytest テスト追加（権限チェック、CRUD、フィルタ、非管理者拒否）",
+        "frontend: 管理者ルート + レイアウト + ナビゲーション作成",
+        "frontend: ユーザー管理画面（一覧・詳細・停止操作）",
+        "frontend: チューター申請管理画面（一覧・承認/却下）",
+        "frontend: vitest テスト追加"
+      ],
+      "status": "not_started",
+      "tested": false,
+      "passes": false
+    },
+    {
+      "id": "m2-phase2-content",
+      "milestone": "M2",
+      "description": "管理者コンテンツ管理（7エンドポイント）",
+      "depends_on": ["m2-phase1-admin-base"],
+      "repos": ["backend", "frontend"],
+      "branch": "feature/admin-phase2",
+      "steps": [
+        "backend: docs/admin-api-development-plan.md の Phase 2 仕様を確認",
+        "backend: Answer, Commission に is_published フィールド追加 + マイグレーション",
+        "backend: GET /v1/admin/answers/ 解答一覧（非公開含む全件）",
+        "backend: PATCH /v1/admin/answers/{id}/ 非公開化",
+        "backend: DELETE /v1/admin/answers/{id}/ 削除",
+        "backend: GET /v1/admin/commissions/ 依頼一覧",
+        "backend: PATCH /v1/admin/commissions/{id}/ 非公開化",
+        "backend: DELETE /v1/admin/commissions/{id}/ 削除",
+        "backend: DELETE /v1/admin/reviews/{id}/ レビュー削除",
+        "backend: 既存の一般ユーザー向けAPIで is_published=false を除外するフィルタ追加",
+        "backend: pytest テスト追加",
+        "frontend: 解答管理画面（一覧・非公開化・削除）",
+        "frontend: 依頼管理画面（一覧・非公開化・削除）",
+        "frontend: vitest テスト追加"
+      ],
+      "status": "not_started",
+      "tested": false,
+      "passes": false
+    },
+    {
+      "id": "m2-phase3-stats",
+      "milestone": "M2",
+      "description": "管理者 売上統計・ダッシュボード（3エンドポイント）",
+      "depends_on": ["m2-phase1-admin-base"],
+      "repos": ["backend", "frontend"],
+      "branch": "feature/admin-stats",
+      "steps": [
+        "backend: docs/admin-api-development-plan.md の Phase 3 仕様を確認",
+        "backend: GET /v1/admin/purchases/ 全購入履歴一覧",
+        "backend: GET /v1/admin/statistics/sales/ 売上統計（月別集計）",
+        "backend: GET /v1/admin/statistics/users/ ユーザー統計",
+        "backend: pytest テスト追加",
+        "frontend: 管理者ダッシュボード画面（売上グラフ、ユーザー推移）",
+        "frontend: 購入履歴管理画面",
+        "frontend: vitest テスト追加"
+      ],
+      "status": "not_started",
+      "tested": false,
+      "passes": false
+    },
+    {
+      "id": "m2-phase4-reports",
+      "milestone": "M2",
+      "description": "問い合わせ・通報管理（5エンドポイント）",
+      "depends_on": ["m2-phase1-admin-base"],
+      "repos": ["backend", "frontend"],
+      "branch": "feature/admin-reports",
+      "steps": [
+        "backend: docs/admin-api-development-plan.md の Phase 4 仕様を確認",
+        "backend: Inquiry, Report モデル作成 + マイグレーション",
+        "backend: POST /v1/reports/ 通報投稿（一般ユーザー向け）",
+        "backend: GET /v1/admin/inquiries/ 問い合わせ一覧",
+        "backend: PATCH /v1/admin/inquiries/{id}/ ステータス変更",
+        "backend: GET /v1/admin/reports/ 通報一覧",
+        "backend: PATCH /v1/admin/reports/{id}/ 対応済み変更",
+        "backend: pytest テスト追加",
+        "frontend: 通報投稿UI（解答詳細・依頼詳細ページに追加）",
+        "frontend: 問い合わせ管理画面（管理者）",
+        "frontend: 通報管理画面（管理者）",
+        "frontend: vitest テスト追加"
+      ],
+      "status": "not_started",
+      "tested": false,
+      "passes": false
+    },
+    {
+      "id": "m2-phase5-refund",
+      "milestone": "M2",
+      "description": "返金管理（3エンドポイント）",
+      "depends_on": ["m2-phase1-admin-base", "m2-phase2-content"],
+      "repos": ["backend", "frontend"],
+      "branch": "feature/admin-refund",
+      "steps": [
+        "backend: docs/admin-api-development-plan.md の Phase 5 仕様を確認",
+        "backend: Answer に refundable フィールド追加 + マイグレーション",
+        "backend: RefundRequest モデル作成 + マイグレーション",
+        "backend: POST /v1/purchases/{purchase_id}/refund/ 返金申請（24時間以内制限）",
+        "backend: GET /v1/admin/refund-requests/ 返金申請一覧",
+        "backend: PATCH /v1/admin/refund-requests/{id}/ 承認/却下",
+        "backend: Stripe 返金処理実装（チューター負担）",
+        "backend: pytest テスト追加（期限切れ、重複申請、Stripeモック）",
+        "frontend: 解答出品時の返金可否設定UI",
+        "frontend: 購入詳細画面に返金申請ボタン追加",
+        "frontend: 返金管理画面（管理者）",
+        "frontend: vitest テスト追加"
+      ],
+      "status": "not_started",
+      "tested": false,
+      "passes": false
+    },
+    {
+      "id": "m2-phase6-payout",
+      "milestone": "M2",
+      "description": "振込管理（4エンドポイント）",
+      "depends_on": ["m2-phase1-admin-base"],
+      "repos": ["backend", "frontend"],
+      "branch": "feature/admin-payout",
+      "steps": [
+        "backend: docs/admin-api-development-plan.md の Phase 6 仕様を確認",
+        "backend: PayoutRequest モデル作成 + マイグレーション",
+        "backend: GET /v1/payments/balance/ 残高確認（チューター向け）",
+        "backend: POST /v1/payments/payout-requests/ 振込申請（条件チェック: 残高>=1000円, 1日1回, 未処理なし）",
+        "backend: GET /v1/payments/payout-requests/ 自分の振込履歴（チューター向け）",
+        "backend: GET /v1/admin/payout-requests/ 振込申請一覧（管理者向け）",
+        "backend: pytest テスト追加（条件チェック、残高不足、重複申請）",
+        "frontend: チューター画面に残高表示・振込申請UI追加",
+        "frontend: 振込管理画面（管理者）",
+        "frontend: vitest テスト追加"
+      ],
+      "status": "not_started",
+      "tested": false,
+      "passes": false
+    }
+  ]
+}
