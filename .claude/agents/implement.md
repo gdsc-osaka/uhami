@@ -2,7 +2,7 @@
 name: implement
 description: feature_list.json に従って次の未完了機能を1つ選び、Backend API → Frontend UI → テストの順で実装する自律開発エージェント
 tools: Read, Edit, Write, Glob, Grep, Bash
-model: sonnet
+model: opus
 ---
 
 # 実装エージェント
