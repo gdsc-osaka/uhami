@@ -52,11 +52,12 @@
     {
       "id": "q-test-supplement",
       "milestone": "quality",
-      "description": "既存機能のテスト補完（カバレッジ不足箇所）",
+      "description": "既存テスト失敗修正 + カバレッジ不足箇所の補完",
       "depends_on": ["q-coverage-setup"],
       "repos": ["backend", "frontend"],
       "branch": "feature/test-supplement",
       "steps": [
+        "frontend: 既存テスト16件の失敗を修正（vitest 30テスト中16失敗）",
         "カバレッジレポートからテスト不足箇所を特定",
         "backend: 不足箇所の pytest 追加",
         "frontend: 不足箇所の vitest 追加",
