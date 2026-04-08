@@ -100,6 +100,13 @@ docker compose -f compose.dev.yaml exec app npx vitest run
 - 仕様書にない機能を追加しない
 - feature_list.json の steps にない作業を勝手に追加しない
 
+## Windows環境の注意
+
+- Bashコマンドでは必ず Unix パスを使う（`/c/Users/tsune/uhami/backend`）
+- **絶対に Windows パス（`C:\Users\...`）を使わない** — `;` や `\` がシェルに誤解釈され、ゴミディレクトリが生成される
+- パスの結合に `;` を使わない（Windowsの PATH 区切りがbashでコマンド区切りになる）
+- 相対パス（`cd backend`、`cd frontend`）を優先する
+
 ## コーディング規約
 
 ### Backend

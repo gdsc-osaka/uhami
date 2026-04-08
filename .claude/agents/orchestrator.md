@@ -95,6 +95,12 @@ depends_on に指定された機能がマージされていない場合は、そ
 2. 機能ごとにPRを作成（ベースは前のブランチ）
 3. claude-progress.txt にPR URLを記録
 
+## Windows環境の注意
+
+- Bashコマンドでは必ず Unix パスを使う（`/c/Users/tsune/uhami/backend`）
+- **絶対に Windows パス（`C:\Users\...`）を使わない** — `;` や `\` がシェルに誤解釈され、ゴミディレクトリが生成される
+- 相対パス（`cd backend`、`cd frontend`）を優先する
+
 ## 終了条件
 
 以下のいずれかで終了:
